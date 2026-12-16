@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#720044">
+<title>ATIULLAH PDF STORE</title>
+<meta name="description" content="Free Assamese study PDFs. Read and download.">
+
+<style>
+:root{
+  --pink:#ed0878;
+  --dark:#720044;
+  --purple:#a00065;
+  --light:#fff0fa;
+  --ink:#32102d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#fff0fa,#fff8fc 55%,#ffe5f4);
+}
+a{text-decoration:none}
+header{
+  color:white;
+  text-align:center;
+  padding:23px 12px 25px;
+  background:linear-gradient(120deg,#c90070,#570039);
+  border-bottom:4px solid #ff79c1;
+  box-shadow:0 8px 25px #75004435;
+}
+.brand-icon{
+  font-size:43px;
+  line-height:1.2;
+}
+header h1{
+  font-size:clamp(22px,6vw,31px);
+  margin:7px 0 3px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+header p{
+  margin:0;
+  color:#ffd6ec;
+  font-size:14px;
+  letter-spacing:1px;
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:28px 20px 35px;
+  background:
+    radial-gradient(circle at 85% 20%,#ffb4dc 0,transparent 35%),
+    linear-gradient(135deg,#ffd8ed,#fff5fb 65%,#f7c4e5);
+  border-radius:0 0 38px 38px;
+}
+.hero-inner{
+  max-width:850px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:10px;
+}
+.hero h2{
+  font-size:clamp(24px,6vw,37px);
+  line-height:1.18;
+  margin:0 0 12px;
+  color:#39002f;
+}
+.hero h2 span{color:var(--pink)}
+.hero p{
+  font-size:15px;
+  line-height:1.65;
+  margin:0 0 18px;
+  color:#58364f;
+}
+.hero-art{
+  text-align:center;
+  font-size:clamp(65px,17vw,115px);
+  filter:drop-shadow(0 12px 10px #a9005940);
+}
+.explore{
+  display:inline-block;
+  color:white;
+  background:linear-gradient(110deg,#ff168c,#a90062);
+  padding:12px 19px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:800;
+  box-shadow:0 6px 18px #d0007850;
+}
+main{
+  width:100%;
+  max-width:900px;
+  margin:auto;
+  padding:12px;
+}
+.heading{
+  text-align:center;
+  padding:22px 5px 14px;
+}
+.heading .symbol{font-size:27px}
+.heading h2{
+  font-size:25px;
+  margin:3px 0 5px;
+  color:#410037;
+}
+.heading h2 span{color:var(--pink)}
+.heading p{
+  font-size:14px;
+  margin:0;
+  color:#76566d;
+}
+.pdf-card{
+  display:grid;
+  grid-template-columns:105px 1fr;
+  align-items:center;
+  gap:13px;
+  background:linear-gradient(130deg,#fff,#fff0fa);
+  border:1px solid #ffc2e2;
+  border-radius:23px;
+  padding:13px;
+  margin:14px 0;
+  box-shadow:0 8px 22px #a9005920;
+  position:relative;
+  overflow:hidden;
+}
+.pdf-card:after{
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#ffb7df35;
+  right:-55px;
+  top:-55px;
+}
+.book{
+  height:125px;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  box-shadow:inset -8px 0 12px #0002,0 8px 14px #0002;
+  position:relative;
+  z-index:1;
+}
+.blue{background:linear-gradient(140deg,#54caff,#0060c9)}
+.green{background:linear-gradient(140deg,#a4ef51,#078b3d)}
+.orange{background:linear-gradient(140deg,#ffd15b,#f36a00)}
+.details{min-width:0;position:relative;z-index:1}
+.pdf-card h3{
+  font-size:18px;
+  line-height:1.5;
+  margin:0 0 5px;
+  overflow-wrap:anywhere;
+  color:#3d1236;
+}
+.pdf-card p{
+  font-size:13px;
+  line-height:1.5;
+  margin:0 0 8px;
+  color:#755b70;
+}
+.tag{
+  display:inline-block;
+  font-size:11px;
+  font-weight:800;
+  color:#a00060;
+  background:#ffd8ed;
+  border-radius:30px;
+  padding:5px 10px;
+  margin-bottom:10px;
+}
+.buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+.btn{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:43px;
+  border-radius:30px;
+  color:white;
+  font-size:12px;
+  font-weight:800;
+  text-align:center;
+  padding:8px 5px;
+  box-shadow:0 4px 10px #0002;
+  transition:transform .2s,filter .2s;
+}
+.btn:active{transform:scale(.96);filter:brightness(.92)}
+.read{background:linear-gradient(110deg,#ff168c,#b50068)}
+.download{background:linear-gradient(110deg,#20bd69,#087b3b)}
+.about{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  align-items:center;
+  gap:12px;
+  padding:19px 15px;
+  margin:25px 0 18px;
+  border-radius:23px;
+  background:linear-gradient(120deg,#ffd4ed,#fff8fc);
+  border:1px solid #ffb8dc;
+  box-shadow:0 8px 20px #a900591c;
+}
+.about-art{
+  font-size:62px;
+  text-align:center;
+}
+.about h2{
+  font-size:19px;
+  margin:0 0 7px;
+  color:#4b003a;
+}
+.about h2 span{color:var(--pink)}
+.about p{
+  font-size:13px;
+  line-height:1.65;
+  margin:0;
+  color:#674a60;
+}
+footer{
+  text-align:center;
+  color:white;
+  background:linear-gradient(110deg,#a90060,#510034);
+  padding:23px 12px;
+  border-top:4px solid #ff78bd;
+  font-size:13px;
+  line-height:1.8;
+}
+footer strong{font-size:17px}
+footer span{color:#ffc4e4}
+@media(max-width:390px){
+  main{padding:9px}
+  .pdf-card{
+    grid-template-columns:82px 1fr;
+    gap:10px;
+    padding:10px;
+  }
+  .book{height:108px;font-size:53px}
+  .pdf-card h3{font-size:16px}
+  .btn{font-size:11px;padding:7px 3px}
+  .about{grid-template-columns:70px 1fr;padding:15px 10px}
+  .about-art{font-size:48px}
+}
+@media(max-width:330px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .pdf-card{grid-template-columns:1fr}
+  .book{height:85px}
+  .buttons{grid-template-columns:1fr 1fr}
+}
+
+/* PREMIUM BUTTON DESIGN */
+.btn,.explore{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid #ffffff70;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+  box-shadow:
+    0 5px 0 #65003d,
+    0 9px 18px #a9005940,
+    inset 0 2px 3px #ffffff80;
+}
+.read{
+  background:linear-gradient(135deg,#ff65b5 0%,#ed0878 48%,#a90060 100%);
+}
+.download{
+  background:linear-gradient(135deg,#68e9a0 0%,#16a85b 48%,#08733a 100%);
+  box-shadow:
+    0 5px 0 #07502b,
+    0 9px 18px #087b3b40,
+    inset 0 2px 3px #ffffff80;
+}
+.explore{
+  background:linear-gradient(135deg,#ff72c0,#ed0878 50%,#97004f);
+  box-shadow:
+    0 5px 0 #720044,
+    0 10px 22px #d0007855,
+    inset 0 2px 4px #ffffff90;
+}
+.btn:before,.explore:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:65%;
+  height:100%;
+  transform:skewX(-25deg);
+  background:linear-gradient(90deg,transparent,#ffffff70,transparent);
+  transition:left .55s ease;
+  pointer-events:none;
+  z-index:-1;
+}
+.btn:active,.explore:active{
+  transform:translateY(4px) scale(.97);
+  filter:brightness(1.08);
+  box-shadow:0 1px 0 #65003d,0 3px 8px #a9005930;
+}
+.btn:focus-visible,.explore:focus-visible{
+  outline:3px solid #ff8bc9;
+  outline-offset:3px;
+}
+\n
+/* OWNER PROFILE */
+.owner-card{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  padding:20px 17px;
+  margin:22px 0;
+  border-radius:25px;
+  background:linear-gradient(135deg,#fff,#ffe0f1 55%,#f8c3e3);
+  border:1px solid #ffadd6;
+  box-shadow:0 10px 25px #a9005925,inset 0 1px 5px #fff;
+}
+.owner-photo-wrap{
+  flex-shrink:0;
+  width:112px;
+  height:112px;
+  padding:5px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff168c,#85004f,#ff9bd0);
+  box-shadow:0 5px 15px #a9005940;
+}
+.owner-photo{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  border:3px solid white;
+}
+.owner-info{min-width:0}
+.owner-label{
+  display:inline-block;
+  color:white;
+  background:linear-gradient(100deg,#ff168c,#a00060);
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+  box-shadow:0 3px 8px #a9005935;
+}
+.owner-info h2{
+  margin:8px 0 4px;
+  font-size:23px;
+  line-height:1.2;
+  color:#65003f;
+  font-weight:900;
+}
+.owner-info p{
+  margin:0;
+  font-size:13px;
+  line-height:1.6;
+  color:#70445f;
+}
+@media(max-width:390px){
+  .owner-card{gap:12px;padding:15px 11px}
+  .owner-photo-wrap{width:94px;height:94px}
+  .owner-info h2{font-size:20px}
+  .owner-info p{font-size:12px}
+}
+
+
+/* ROYAL OWNER + PREMIUM ANIMATIONS */
+.owner-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#fff9fc,#ffe0ef,#fff3d9);
+  border:1px solid #e8bd65;
+  box-shadow:0 10px 28px #a9005930, inset 0 1px 5px white;
+  animation:ownerReveal .9s ease both;
+}
+.owner-photo-wrap{
+  background:linear-gradient(135deg,#fff0a8,#d49a28,#fff0b0,#a86b12);
+  padding:5px;
+  box-shadow:0 0 0 3px #fff8df,0 0 19px #d49a2870;
+  animation:goldGlow 3s ease-in-out infinite alternate;
+}
+.owner-label{
+  background:linear-gradient(110deg,#a86b12,#f0c45b,#9a5c08);
+  color:white;
+  border:1px solid #fff0b0;
+  letter-spacing:2px;
+}
+.owner-info h2{
+  color:#7a174f;
+  text-shadow:0 2px 0 #fff;
+}
+.pdf-card{
+  animation:cardReveal .7s ease both;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.pdf-card:nth-of-type(2){animation-delay:.12s}
+.pdf-card:nth-of-type(3){animation-delay:.24s}
+.pdf-card:nth-of-type(4){animation-delay:.36s}
+.pdf-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 13px 27px #a9005930;
+}
+.btn:hover,.explore:hover{
+  filter:brightness(1.08);
+}
+.btn:hover:before,.explore:hover:before{
+  left:140%;
+}
+@keyframes ownerReveal{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cardReveal{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes goldGlow{
+  from{box-shadow:0 0 0 3px #fff8df,0 0 10px #d49a2850}
+  to{box-shadow:0 0 0 3px #fff8df,0 0 23px #d49a28a0}
+}
+@media(prefers-reduced-motion:reduce){
+  .owner-card,.pdf-card,.owner-photo-wrap{animation:none}
+  .pdf-card,.btn,.explore{transition:none}
+}
+
+
+/* PINK ONLY OWNER THEME */
+.owner-card{
+  border:1px solid #ff9dce;
+  background:linear-gradient(135deg,#fff,#ffe0f1,#ffd0e9);
+}
+.owner-photo-wrap{
+  background:linear-gradient(135deg,#ffb5dc,#ed0878,#87004f,#ff8bc9);
+  box-shadow:0 0 0 3px #fff0fa,0 0 20px #ed087880;
+}
+.owner-label{
+  background:linear-gradient(110deg,#ff55aa,#ed0878,#97004f);
+  border:1px solid #ffc5e3;
+}
+@keyframes goldGlow{
+  from{box-shadow:0 0 0 3px #fff0fa,0 0 10px #ed087850}
+  to{box-shadow:0 0 0 3px #fff0fa,0 0 23px #ed0878a0}
+}
+
+
+
+/* OWNER PREMIUM FINAL DESIGN */
+.owner-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:16px;
+  padding:28px 20px;
+  margin:22px auto;
+  max-width:680px;
+  border-radius:26px;
+  background:linear-gradient(145deg,#fff,#fff0f8,#ffd9ec);
+  border:1px solid #ff9dce;
+  box-shadow:0 12px 35px #d91b781c;
+}
+.owner-photo-wrap{
+  width:145px;
+  height:145px;
+  padding:6px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ffb5dc,#ed0878,#87004f,#ff8bc9);
+  box-shadow:0 0 0 5px #fff,0 0 0 8px #ffc3e2,0 0 25px #ed087880;
+  animation:ownerPinkGlow 2.8s ease-in-out infinite alternate;
+}
+.owner-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  border:4px solid white;
+}
+.owner-info{width:100%}
+.owner-label{
+  display:inline-block;
+  padding:7px 16px;
+  border-radius:30px;
+  color:white;
+  background:linear-gradient(100deg,#ff55aa,#ed0878,#97004f);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.owner-info h2{
+  margin:12px 0 7px;
+  color:#a90058;
+  font-size:29px;
+  font-weight:950;
+  letter-spacing:3px;
+}
+.owner-info p{
+  max-width:390px;
+  margin:auto;
+  color:#70445f;
+  font-size:13px;
+  line-height:1.7;
+}
+@keyframes ownerPinkGlow{
+  from{box-shadow:0 0 0 5px #fff,0 0 0 8px #ffc3e2,0 0 15px #ed087850}
+  to{box-shadow:0 0 0 5px #fff,0 0 0 8px #ffc3e2,0 0 30px #ed0878b0}
+}
+@media(max-width:390px){
+  .owner-card{padding:24px 15px}
+  .owner-photo-wrap{width:130px;height:130px}
+}
+@media(prefers-reduced-motion:reduce){
+  .owner-photo-wrap{animation:none}
+}
+
+
+/* COMPACT OWNER PROFILE */
+.owner-card{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:10px;padding:20px 12px;margin:16px auto;
+  background:transparent;border:0;box-shadow:none;
+}
+.owner-photo-wrap{
+  width:105px;height:125px;padding:3px;border-radius:16px;
+  background:linear-gradient(135deg,#ff55aa,#ed0878,#97004f);
+  box-shadow:0 5px 18px #ed087850;
+}
+.owner-photo{width:100%;height:100%;display:block;object-fit:cover;
+  object-position:center;border-radius:13px;border:2px solid white}
+.owner-info{width:100%}
+.owner-label{font-size:9px;letter-spacing:2px}
+.owner-info h2{font-size:23px;letter-spacing:2px;margin:7px 0}
+.owner-info p{font-size:12px;line-height:1.5;margin:0 auto;max-width:280px}
+
+
+/* NATURAL OWNER PHOTO */
+.owner-card{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:18px 12px;margin:15px auto;
+  background:transparent;border:0;box-shadow:none;gap:10px;
+}
+.owner-photo-wrap{
+  width:min(78vw,230px);height:auto;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;animation:none;
+}
+.owner-photo{
+  display:block;width:100%;height:auto;max-height:260px;
+  object-fit:contain;object-position:center;
+  border:0;border-radius:12px;box-shadow:0 6px 20px #a9005925;
+}
+.owner-info{text-align:center;width:100%}
+.owner-info h2{font-size:24px;margin:7px 0}
+.owner-info p{font-size:12px}
+
+
+/* OWNER DP LEFT PROFILE */
+.owner-card{
+ display:flex;flex-direction:row;align-items:center;text-align:left;
+ gap:16px;padding:16px;margin:18px auto;
+ background:linear-gradient(110deg,#fff0f8,#fff);
+ border:1px solid #ffc1df;border-radius:20px;
+ box-shadow:0 6px 20px #a9005915;
+}
+.owner-photo-wrap{
+ flex:0 0 88px;width:88px;height:88px;padding:3px;
+ border-radius:50%;background:linear-gradient(135deg,#ff55aa,#ed0878,#97004f);
+ box-shadow:0 0 13px #ed087850;animation:none;
+}
+.owner-photo{
+ display:block;width:100%;height:100%;object-fit:cover;
+ object-position:center;border:3px solid white;border-radius:50%;
+}
+.owner-info{flex:1;min-width:0;text-align:left}
+.owner-label{font-size:9px;letter-spacing:1.5px}
+.owner-info h2{font-size:22px;margin:6px 0}
+.owner-info p{font-size:12px;line-height:1.5;margin:0}
+@media(max-width:360px){.owner-card{gap:11px;padding:12px}.owner-photo-wrap{flex-basis:76px;width:76px;height:76px}}
+
+
+/* CLASS 10 PREMIUM DESIGN */
+.class10-section{
+ padding:45px 16px;
+ background:linear-gradient(150deg,#fff3f9,#fff,#ffeaf5);
+ border-radius:25px;
+ margin:20px 10px;
+}
+.class10-section .heading{margin-bottom:30px}
+.class10-section .heading h2{
+ font-size:32px;font-weight:950;letter-spacing:2px;
+ color:#a90058;text-shadow:0 2px 0 white;
+}
+.class10-section .heading h2 span{color:#ed1684}
+.class10-section .heading p{
+ font-size:11px;letter-spacing:2.5px;color:#a34c79;
+}
+.class10-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:11px;max-width:680px;margin:auto;
+}
+.student-card{
+ display:flex;align-items:center;gap:9px;min-height:57px;
+ padding:10px;background:linear-gradient(135deg,#fff,#fff5fa);
+ border:1px solid #ffc5e1;border-radius:15px;
+ box-shadow:0 5px 14px #d72b7712;
+ color:#54213d;font-weight:750;font-size:13px;
+ transition:transform .2s,box-shadow .2s;
+}
+.student-card:active{transform:scale(.97)}
+.student-card span{
+ display:grid;place-items:center;flex-shrink:0;
+ width:29px;height:29px;border-radius:10px;
+ background:linear-gradient(135deg,#ff69b4,#e60073);
+ color:white;font-size:10px;font-weight:900;
+ box-shadow:0 3px 8px #ed087840;
+}
+.class-teacher{
+ display:flex;align-items:center;gap:14px;
+ max-width:680px;margin:25px auto 0;padding:17px;
+ border-radius:18px;
+ background:linear-gradient(110deg,#a90058,#ed1684);
+ color:white;box-shadow:0 9px 22px #c2186840;
+}
+.teacher-icon{
+ display:grid;place-items:center;width:52px;height:52px;
+ flex-shrink:0;border-radius:15px;background:#ffffff25;font-size:27px;
+}
+.class-teacher span{font-size:9px;letter-spacing:2px;font-weight:900}
+.class-teacher h3{margin:5px 0;font-size:21px}
+.class-teacher p{margin:0;font-size:11px;opacity:.9}
+@media(max-width:360px){
+ .class10-grid{grid-template-columns:1fr}
+ .class10-section{padding:35px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .student-card{transition:none}
+}
+
+
+/* CLASS TEACHER SPECIAL */
+.class-teacher{
+ position:relative;
+ overflow:hidden;
+ border:1px solid #ffb5d9;
+ background:linear-gradient(115deg,#9e0055,#e90078,#ff55aa);
+ box-shadow:0 10px 26px #c2186840;
+}
+.class-teacher:after{
+ content:"♥";
+ position:absolute;
+ right:15px;
+ top:-15px;
+ font-size:85px;
+ color:#ffffff12;
+ pointer-events:none;
+}
+.teacher-icon{
+ border:1px solid #ffffff55;
+ box-shadow:0 0 15px #ffffff20;
+}
+.class-teacher h3{
+ font-size:23px;
+ letter-spacing:.4px;
+ text-shadow:0 2px 5px #70003d55;
+}
+.class-teacher p{line-height:1.6}
+
+/* PREMIUM FOOTER */
+footer{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 0%,#e92b98 0,transparent 55%),
+    linear-gradient(135deg,#8b004f,#3e002c);
+  border-top:3px solid #ff72bd;
+  padding:32px 15px 25px;
+  box-shadow:0 -8px 25px #a9005925;
+  animation:footerReveal 1s ease both;
+}
+footer strong{
+  font-size:21px;
+  letter-spacing:1.5px;
+  text-shadow:0 2px 12px #ff8bc9a0;
+}
+footer span{
+  color:#ffb9dc;
+  font-weight:800;
+  letter-spacing:2px;
+}
+footer:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+}
+@keyframes footerReveal{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+
+/* FLOATING BACK TO TOP */
+#backTop{
+  position:fixed;
+  right:18px;
+  bottom:22px;
+  width:49px;
+  height:49px;
+  border:2px solid #ffffff;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff65b5,#ed0878,#97004f);
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+  box-shadow:0 5px 18px #ed087880;
+  cursor:pointer;
+  z-index:999;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(15px);
+  transition:.3s ease;
+}
+#backTop.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+#backTop:active{transform:scale(.9)}
+
+
+
+/* LUXURY 4 SECOND INTRO */
+#siteLoader{
+ position:fixed;inset:0;z-index:99999;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;overflow:hidden;color:white;
+ background:radial-gradient(ellipse at 50% 42%,#790044 0%,#350020 48%,#160010 100%);
+ transition:opacity .65s cubic-bezier(.4,0,.2,1),visibility .65s ease;
+}
+#siteLoader:before,#siteLoader:after{
+ content:"";position:absolute;width:280px;height:280px;
+ border:1px solid #ff55b855;border-radius:50%;
+ animation:ringPulse 3s ease-in-out infinite;
+}
+#siteLoader:after{width:360px;height:360px;animation-delay:.7s}
+#siteLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{position:relative;z-index:2;text-align:center}
+.loader-logo{
+ width:112px;height:112px;margin:auto;display:grid;place-items:center;
+ border-radius:34px;font-size:57px;
+ background:linear-gradient(145deg,#ff65b5,#d00070,#650039);
+ border:1px solid #ffffff90;
+ box-shadow:0 0 25px #ff168c90,0 0 65px #ed087850,inset 0 2px 8px #ffffff80;
+ animation:logoFloat 1.8s ease-in-out infinite alternate;
+}
+.loader-title{
+ margin-top:27px;font-size:23px;font-weight:950;
+ letter-spacing:2px;text-shadow:0 0 18px #ff65b5;
+}
+.loader-sub{margin-top:9px;color:#ffb9dc;font-size:11px;letter-spacing:4px}
+.loader-progress{
+ width:190px;height:4px;margin:29px auto 0;
+ border-radius:20px;background:#ffffff30;overflow:hidden;
+}
+.loader-progress:after{
+ content:"";display:block;width:100%;height:100%;
+ background:linear-gradient(90deg,#ff65b5,#fff,#ff168c);
+ transform:scaleX(0);transform-origin:left;
+ animation:progressFour 3s cubic-bezier(.4,0,.2,1) forwards;
+}
+.loader-caption{margin-top:12px;color:#ffd0e8;font-size:10px;letter-spacing:2px}
+.loader-spark{
+ position:absolute;width:5px;height:5px;border-radius:50%;
+ background:#ff9bd0;box-shadow:0 0 13px #ff168c;
+ animation:sparkFloat 3s ease-in-out infinite alternate;
+}
+@keyframes logoFloat{to{transform:translateY(-9px) scale(1.04)}}
+@keyframes ringPulse{50%{transform:scale(1.13);opacity:.25}}
+@keyframes progressFour{to{transform:scaleX(1)}}
+@keyframes sparkFloat{to{transform:translateY(-45px);opacity:.25}}
+@media(prefers-reduced-motion:reduce){
+ .loader-logo,.loader-spark,#siteLoader:before,#siteLoader:after{animation:none}
+}
+
+</style>
+
+<style>
+.class10-section{padding:55px 18px;background:linear-gradient(145deg,#fff5fa,#fff)}
+.class10-section .heading{text-align:center;margin-bottom:28px}
+.class10-section .heading h2{font-size:30px;font-weight:900;color:#a90058;letter-spacing:1px}
+.class10-section .heading h2 span{color:#ed1684}
+.class10-section .heading p{color:#9c5578;font-size:13px;letter-spacing:2px}
+.class10-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:700px;margin:auto}
+.student-card{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px;background:#fff;border:1px solid #ffd1e6;border-radius:14px;box-shadow:0 5px 16px #d72b7710;color:#54213d;font-weight:700;font-size:14px;animation:studentIn .55s both}
+.student-card span{display:grid;place-items:center;flex-shrink:0;width:27px;height:27px;border-radius:9px;background:#ffe0ef;color:#d41475;font-size:11px;font-weight:900}
+.class-teacher{display:flex;align-items:center;gap:16px;max-width:700px;margin:25px auto 0;padding:20px;border-radius:18px;background:linear-gradient(120deg,#a90058,#ed1684);color:white;box-shadow:0 10px 25px #c2186840}
+.teacher-icon{display:grid;place-items:center;width:58px;height:58px;flex-shrink:0;border-radius:17px;background:#ffffff25;font-size:30px}
+.class-teacher span{font-size:10px;letter-spacing:2px;opacity:.85;font-weight:800}
+.class-teacher h3{margin:5px 0;font-size:21px}
+.class-teacher p{margin:0;font-size:12px;opacity:.9}
+@keyframes studentIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.class10-grid{grid-template-columns:1fr}.class10-section{padding:40px 14px}}
+@media(prefers-reduced-motion:reduce){.student-card{animation:none}}
+</style>
+\n</head>
+<body>
+
+<div id="siteLoader">
+ <span class="loader-spark" style="top:22%;left:18%"></span>
+ <span class="loader-spark" style="top:70%;left:78%;animation-delay:.8s"></span>
+ <span class="loader-spark" style="top:35%;right:15%;animation-delay:1.2s"></span>
+ <div class="loader-content">
+  <div class="loader-logo">📚</div>
+  <div class="loader-title">ATIULLAH PDF STORE</div>
+  <div class="loader-sub">READ • LEARN • GROW</div>
+  <div class="loader-progress"></div>
+  <div class="loader-caption">PREPARING YOUR EXPERIENCE</div>
+ </div>
+</div>
+<script>
+(function(){
+ const loader=document.getElementById("siteLoader");
+ const started=Date.now();
+ function hide(){
+  const remaining=Math.max(0,3000-(Date.now()-started));
+  setTimeout(()=>loader.classList.add("hide"),remaining);
+ }
+ if(document.readyState==="complete") hide();
+ else window.addEventListener("load",hide,{once:true});
+})();
+</script>
+
+
+<header>
+  <div class="brand-icon">📚</div>
+  <h1>ATIULLAH PDF STORE</h1>
+  <p>READ • LEARN • GROW</p>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h2>Welcome to<br>Our <span>PDF Store</span></h2>
+      <p>অসমীয়া ভাষাৰ উপযোগী পঢ়া-শুনাৰ PDF ইয়াত পঢ়ক আৰু বিনামূলীয়াকৈ ডাউনলোড কৰক।</p>
+      <a class="explore" href="#pdfs">📚 Explore PDFs →</a>
+    </div>
+    <div class="hero-art">📕</div>
+  </div>
+</section>
+
+<main>
+  <section class="owner-card">
+    <div class="owner-photo-wrap">
+      <img class="owner-photo" src="owner.jpg" alt="Owner Atiullah">
+    </div>
+    <div class="owner-info">
+      <span class="owner-label">WEBSITE OWNER</span>
+      <h2>ATIULLAH</h2>
+      <p>Welcome to my PDF Store! Learn something new every day. Thank you for visiting. 💗</p>
+    </div>
+  </section>
+
+  <section id="pdfs">
+    <div class="heading">
+      <div class="symbol">📖</div>
+      <h2>Our <span>PDF Library</span></h2>
+      <p>Choose your book and start learning.</p>
+    </div>
+
+    <article class="pdf-card">
+      <div class="book blue">
+<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="60" r="43" fill="#ffffff25"/>
+<path d="M67 12 38 65h22l-7 43 36-58H66z" fill="#fff" stroke="#d8f5ff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M18 38l-8 8m92 30 9 7M23 91l-8 5" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+      <div class="details">
+        <h3>শক্তিৰ উৎসসমূহ</h3>
+        <p>অসমীয়া ভাষাৰ অধ্যয়নৰ সামগ্ৰী।</p>
+        <span class="tag">♥ PDF · ASSAMESE</span>
+        <div class="buttons">
+          <a class="btn read" href="pdfs/book1.pdf" target="_blank">📖 Read Online</a>
+          <a class="btn download" href="pdfs/book1.pdf" download>⬇ Download PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pdf-card">
+      <div class="book green">
+<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="60" r="43" fill="#ffffff25"/>
+<path d="M60 19c-20 0-25 22-13 34-18 15-6 42 13 42s31-27 13-42c12-12 7-34-13-34z" fill="#eafff1" stroke="#fff" stroke-width="3"/>
+<path d="M60 22v69M46 42c10 0 14 8 14 15m14-15c-10 0-14 8-14 15" fill="none" stroke="#20a85c" stroke-width="3"/>
+<circle cx="60" cy="60" r="7" fill="#22b86b"/>
+</svg></div>
+      <div class="details">
+        <h3>ৰাসায়নিক বিক্ৰিয়া আৰু সমীকৰণ</h3>
+        <p>অসমীয়া ভাষাৰ অধ্যয়নৰ সামগ্ৰী।</p>
+        <span class="tag">♥ PDF · ASSAMESE</span>
+        <div class="buttons">
+          <a class="btn read" href="pdfs/book2.pdf" target="_blank">📖 Read Online</a>
+          <a class="btn download" href="pdfs/book2.pdf" download>⬇ Download PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="pdf-card">
+      <div class="book orange">
+<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="60" r="43" fill="#ffffff25"/>
+<g fill="#fff" stroke="#fff" stroke-width="2">
+<rect x="27" y="27" width="25" height="25" rx="5"/>
+<rect x="57" y="27" width="25" height="25" rx="5"/>
+<rect x="27" y="57" width="25" height="25" rx="5"/>
+<rect x="57" y="57" width="25" height="25" rx="5"/>
+</g>
+<g fill="#e96b00" font-size="15" font-weight="bold" text-anchor="middle">
+<text x="39.5" y="45">H</text><text x="69.5" y="45">O</text>
+<text x="39.5" y="75">Na</text><text x="69.5" y="75">Cl</text>
+</g>
+</svg></div>
+      <div class="details">
+        <h3>মৌলৰ পৰ্যাবৃত্ত শ্ৰেণীবিভাজন</h3>
+        <p>অসমীয়া ভাষাৰ অধ্যয়নৰ সামগ্ৰী।</p>
+        <span class="tag">♥ PDF · ASSAMESE</span>
+        <div class="buttons">
+          <a class="btn read" href="pdfs/book3.pdf" target="_blank">📖 Read Online</a>
+          <a class="btn download" href="pdfs/book3.pdf" download>⬇ Download PDF</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+
+
+
+
+  <section id="class10" class="class10-section">
+    <div class="heading">
+      <div class="symbol">🎓</div>
+      <h2>CLASS <span>10th</span></h2>
+      <p>OUR CLASS • OUR MEMORIES 💗</p>
+    </div>
+
+    <div class="class10-grid">
+      <div class="student-card"><span>01</span>Dalima Hajong</div>
+      <div class="student-card"><span>02</span>Samim Sultana</div>
+      <div class="student-card"><span>03</span>Sneha Hajong</div>
+      <div class="student-card"><span>04</span>Sopna Das</div>
+      <div class="student-card"><span>05</span>Pinki</div>
+      <div class="student-card"><span>06</span>Minali</div>
+      <div class="student-card"><span>07</span>Susmita</div>
+      <div class="student-card"><span>08</span>Noyontara</div>
+      <div class="student-card"><span>09</span>Ankush</div>
+      <div class="student-card"><span>10</span>Atiullah</div>
+      <div class="student-card"><span>11</span>Sajidul</div>
+      <div class="student-card"><span>12</span>Manjirul</div>
+      <div class="student-card"><span>13</span>Dipankar</div>
+      <div class="student-card"><span>14</span>Rupnehar</div>
+    </div>
+
+    <div class="class-teacher">
+      <div class="teacher-icon">👩‍🏫</div>
+      <div>
+        <span>OUR CLASS TEACHER</span>
+        <h3>Merina Ma'am</h3>
+        <p>Thank you for guiding and teaching us. 💗</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-art">🎓</div>
+    <div>
+      <h2>💗 About ATIULLAH <span>PDF STORE</span></h2>
+      <p>A simple place for Assamese study materials. Read online and download useful PDFs easily, directly from your phone.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>ATIULLAH PDF STORE</strong><br>
+  <span>Read • Learn • Grow</span><br>
+  Made with ❤️
+</footer>
+
+
+<button id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+const backTop = document.getElementById("backTop");
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 250);
+});
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>
